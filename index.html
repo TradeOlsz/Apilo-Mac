@@ -23,6 +23,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     color: var(--white);
     background:
@@ -37,10 +38,10 @@ body {
 
 .wave {
     position: absolute;
-    top: 280px;
+    top: 245px;
     left: -10%;
     width: 120%;
-    height: 230px;
+    height: 190px;
     pointer-events: none;
     opacity: .8;
     z-index: 0;
@@ -66,22 +67,22 @@ header {
     z-index: 2;
     max-width: 1320px;
     margin: auto;
-    padding: 30px 35px;
+    padding: 24px 35px;
 }
 
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 17px;
-    font-size: 48px;
+    gap: 15px;
+    font-size: 45px;
     font-weight: 850;
     font-style: italic;
     letter-spacing: -2.5px;
 }
 
 .logo-icon {
-    width: 65px;
-    height: 65px;
+    width: 60px;
+    height: 60px;
     color: var(--cyan);
     filter: drop-shadow(0 0 12px #00bfff66);
 }
@@ -90,27 +91,27 @@ header {
     color: #16c9ff;
 }
 
-/* Główna sekcja */
+/* Główna zawartość */
 
 main {
     position: relative;
     z-index: 1;
     max-width: 1320px;
     margin: auto;
-    padding: 30px 35px 0;
+    padding: 8px 35px 20px;
 }
 
 .hero {
     text-align: center;
-    padding: 25px 0 0;
+    padding: 18px 0 0;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 5vw, 68px);
+    font-size: clamp(36px, 4.7vw, 64px);
     font-weight: 800;
     letter-spacing: -2.5px;
     line-height: 1.15;
-    margin-bottom: 27px;
+    margin-bottom: 20px;
 }
 
 .hero h1 span {
@@ -122,9 +123,8 @@ main {
     max-width: 850px;
     margin: auto;
     color: #b9cce6;
-    font-size: clamp(17px, 2vw, 27px);
-    line-height: 1.55;
-    font-weight: 400;
+    font-size: clamp(17px, 1.9vw, 24px);
+    line-height: 1.5;
 }
 
 /* Karty pobierania */
@@ -133,14 +133,14 @@ main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
-    margin: 145px auto 0;
+    margin: 105px auto 0;
     max-width: 1180px;
 }
 
 .card {
     position: relative;
     min-width: 0;
-    padding: 30px 25px 27px;
+    padding: 25px 23px 23px;
     border-radius: 27px;
     border: 1px solid rgba(105, 179, 255, .38);
     background: linear-gradient(
@@ -159,7 +159,7 @@ main {
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
     border-color: #10cfff;
     box-shadow:
         0 0 30px rgba(0, 174, 255, .18),
@@ -174,22 +174,22 @@ main {
 }
 
 .icon {
-    height: 75px;
+    height: 65px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 17px;
+    margin-bottom: 13px;
 }
 
 .icon svg {
-    width: 60px;
-    height: 60px;
+    width: 55px;
+    height: 55px;
 }
 
 .card h2 {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 750;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     letter-spacing: -.5px;
 }
 
@@ -197,7 +197,7 @@ main {
     color: #bfd0e6;
     font-size: 16px;
     min-height: 25px;
-    margin-bottom: 32px;
+    margin-bottom: 25px;
     line-height: 1.5;
 }
 
@@ -209,12 +209,12 @@ main {
     justify-content: center;
     gap: 11px;
     width: 100%;
-    min-height: 66px;
-    padding: 13px 15px;
+    min-height: 62px;
+    padding: 12px 14px;
     border-radius: 999px;
     color: white;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 750;
     background: linear-gradient(100deg, #08c9ef, #0879ed);
     border: 1px solid #25dcff;
@@ -228,8 +228,8 @@ main {
 }
 
 .download-button svg {
-    width: 23px;
-    height: 23px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
 }
 
@@ -244,51 +244,53 @@ main {
     box-shadow: 0 0 20px rgba(87, 145, 210, .16);
 }
 
-/* Stopka */
+/* Dopasowanie do wysokości ekranu */
 
-footer {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-    padding: 65px 20px 35px;
-    color: #b8cce4;
-    font-size: 17px;
-    text-align: center;
-}
+@media (min-width: 851px) {
+    body {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+    }
 
-footer .dot {
-    color: #08caff;
-    font-size: 23px;
-}
-
-footer .version {
-    color: white;
-    border: 1px solid #399fff;
-    background: rgba(15, 75, 135, .35);
-    border-radius: 30px;
-    padding: 7px 17px;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-/* Telefony i tablety */
-
-@media (max-width: 850px) {
     header {
-        padding: 25px 20px;
+        padding-top: 20px;
+        padding-bottom: 12px;
     }
 
     main {
-        padding: 20px 20px 0;
+        padding-top: 0;
+    }
+
+    .hero {
+        padding-top: 12px;
+    }
+
+    .downloads {
+        margin-top: clamp(55px, 11vh, 95px);
+    }
+
+    .card {
+        padding-top: 23px;
+        padding-bottom: 21px;
+    }
+}
+
+/* Tablety i telefony */
+
+@media (max-width: 850px) {
+    header {
+        padding: 22px 20px;
+    }
+
+    main {
+        padding: 15px 20px 30px;
     }
 
     .downloads {
         grid-template-columns: 1fr;
         max-width: 520px;
-        margin-top: 85px;
+        margin-top: 65px;
     }
 
     .card p {
@@ -296,13 +298,8 @@ footer .version {
     }
 
     .wave {
-        top: 270px;
-    }
-
-    footer {
-        flex-wrap: wrap;
-        gap: 12px;
-        padding-top: 45px;
+        top: 260px;
+        opacity: .5;
     }
 }
 
@@ -318,7 +315,7 @@ footer .version {
     }
 
     .hero {
-        padding-top: 35px;
+        padding-top: 25px;
     }
 
     .hero h1 {
@@ -330,16 +327,16 @@ footer .version {
     }
 
     .downloads {
-        margin-top: 70px;
+        margin-top: 55px;
     }
 
     .card {
-        padding: 25px 19px;
+        padding: 24px 19px;
     }
 
     .wave {
-        top: 300px;
-        opacity: .5;
+        top: 280px;
+        opacity: .4;
     }
 }
 </style>
@@ -347,7 +344,7 @@ footer .version {
 
 <body>
 
-<!-- Logo PackPilot -->
+<!-- LOGO -->
 
 <header>
     <div class="logo">
@@ -365,7 +362,7 @@ footer .version {
     </div>
 </header>
 
-<!-- Świetlna fala -->
+<!-- ŚWIETLNA FALA -->
 
 <div class="wave">
     <svg viewBox="0 0 1600 230" preserveAspectRatio="none">
@@ -385,7 +382,7 @@ footer .version {
 
 <main>
 
-    <!-- Nagłówek -->
+    <!-- NAGŁÓWEK -->
 
     <section class="hero">
         <h1>
@@ -398,7 +395,7 @@ footer .version {
         </p>
     </section>
 
-    <!-- Karty pobierania -->
+    <!-- KARTY POBIERANIA -->
 
     <section class="downloads">
 
@@ -413,7 +410,6 @@ footer .version {
             </div>
 
             <h2>Windows 10 / 11</h2>
-
             <p>Wersja dla komputerów PC</p>
 
             <a class="download-button"
@@ -441,7 +437,6 @@ footer .version {
             </div>
 
             <h2>Mac – Apple Silicon (M1–M4)</h2>
-
             <p>Dla nowszych modeli Mac</p>
 
             <a class="download-button mac-button"
@@ -469,7 +464,6 @@ footer .version {
             </div>
 
             <h2>Mac – Intel</h2>
-
             <p>Dla starszych modeli Mac</p>
 
             <a class="download-button intel-button"
@@ -489,16 +483,6 @@ footer .version {
     </section>
 
 </main>
-
-<!-- Stopka -->
-
-<footer>
-    <span>PackPilot</span>
-    <span class="dot">•</span>
-    <span>Integracja z Apilo</span>
-    <span class="dot">•</span>
-    <span class="version">v74.4</span>
-</footer>
 
 </body>
 </html>
