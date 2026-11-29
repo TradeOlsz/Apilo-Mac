@@ -1,0 +1,48 @@
+name: Build PackPilot macOS DMG
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x86_64
+            artifact: Intel
+          - runner: macos-15
+            arch: arm64
+            artifact: Apple-Silicon
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build native macOS app and DMG
+        run: |
+          chmod +x macOS/build_macos.command
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          macOS/build_macos.command
+
+      - name: Verify DMG and executable architecture
+        run: |
+          test -f "dist/PackPilot_v74.4_macOS_${{ matrix.arch }}.dmg"
+          hdiutil verify "dist/PackPilot_v74.4_macOS_${{ matrix.arch }}.dmg"
+          ls -lh "dist/PackPilot_v74.4_macOS_${{ matrix.arch }}.dmg"
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PackPilot-v74.4-macOS-${{ matrix.artifact }}
+          path: dist/PackPilot_v74.4_macOS_${{ matrix.arch }}.dmg
+          if-no-files-found: error
