@@ -4,67 +4,583 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PackPilot – Pobieranie</title>
+<meta name="theme-color" content="#071426">
+<title>PackPilot – Automatyzacja wysyłek Apilo</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:#10131c;color:white;
- font-family:Arial,sans-serif;display:flex;align-items:center;
- justify-content:center;padding:25px
+:root {
+  --cyan: #19d8ff;
+  --blue: #1688ff;
+  --text: #f4f8ff;
+  --muted: #a9bad1;
 }
-.container{width:100%;max-width:620px;text-align:center}
-.logo{font-size:48px;font-weight:800;letter-spacing:-2px}
-p{color:#aab2c5}
-.version{display:inline-block;background:#183c31;color:#62e6ae;
- padding:8px 16px;border-radius:30px;margin:15px 0 30px}
-.card{background:#1b2230;border:1px solid #303b50;
- border-radius:16px;padding:22px;margin:16px 0;text-align:left}
-.card h3{margin:0 0 10px}
-.button{display:block;background:#2878f0;color:white;
- text-decoration:none;text-align:center;padding:15px;
- border-radius:10px;font-weight:bold}
-.button:hover{background:#1762d1}
-footer{color:#7e899e;font-size:12px;margin-top:30px}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 78%, #0068ff48, transparent 34%),
+    radial-gradient(ellipse at 88% 55%, #00cdff35, transparent 32%),
+    linear-gradient(135deg, #050d1b, #0a1a31 52%, #071326);
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(#78aae610 1px, transparent 1px),
+    linear-gradient(90deg, #78aae610 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Rozmyty panel Apilo w tle */
+
+.dashboard {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: .28;
+  filter: blur(5px);
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+.dash-window {
+  position: absolute;
+  inset: 3% 2%;
+  border: 1px solid #6c8fb7;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b3453eb, #071325e8);
+  box-shadow: 0 25px 100px #0008;
+}
+
+.dash-top {
+  height: 66px;
+  border-bottom: 1px solid #7695b7;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  color: #dcecff;
+  font-weight: 700;
+}
+
+.dash-brand { font-size: 23px; }
+
+.dash-nav {
+  display: flex;
+  gap: 24px;
+  color: #b9cbe1;
+  font-size: 13px;
+}
+
+.dash-body {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  height: calc(100% - 66px);
+}
+
+.dash-side {
+  padding: 25px 18px;
+  border-right: 1px solid #7695b855;
+  color: #bdd1e9;
+  line-height: 3.2;
+}
+
+.dash-main { padding: 35px; }
+
+.dash-title {
+  font-size: 26px;
+  font-weight: 750;
+  margin-bottom: 26px;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #d9e8fb;
+  font-size: 14px;
+}
+
+.dash-table th,
+.dash-table td {
+  text-align: left;
+  padding: 17px 14px;
+  border-bottom: 1px solid #9bb9dc33;
+}
+
+.dash-table th { color: #8eabc9; }
+
+.pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #087d684d;
+  color: #73edc4;
+}
+
+/* Główna zawartość */
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 38px 28px 32px;
+}
+
+header {
+  text-align: center;
+  padding: 12px 0 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 850;
+  letter-spacing: -4px;
+  line-height: 1;
+  text-shadow: 0 0 34px #00b7ff38;
+}
+
+.brand-mark {
+  width: 76px;
+  height: 76px;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 13px #00bfff88);
+}
+
+.brand span span { color: #1e9cff; }
+
+.tagline {
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 780;
+  letter-spacing: -1.2px;
+  margin: 34px 0 12px;
+}
+
+.tagline em {
+  font-style: normal;
+  color: #4de4ff;
+  text-shadow: 0 0 25px #0abfff55;
+}
+
+.subtitle {
+  color: #c3d1e4;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Funkcje programu */
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  flex-wrap: wrap;
+  margin: 32px auto 26px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #e3efff;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.feature svg {
+  width: 30px;
+  height: 30px;
+  color: var(--cyan);
+  flex: none;
+}
+
+.version {
+  display: inline-flex;
+  padding: 9px 27px;
+  border: 1px solid #1caeff;
+  border-radius: 999px;
+  color: #54e7ff;
+  font-weight: 750;
+  background: #041d37a6;
+  box-shadow: 0 0 22px #008dff30;
+  margin: 0 0 24px;
+}
+
+/* Karty pobierania */
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 23px 23px;
+  text-align: center;
+  border-radius: 25px;
+  border: 1px solid #7eabe263;
+  background: linear-gradient(145deg, #1a304ec7, #09182ec2);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px #ffffff1a, 0 18px 48px #0004;
+  transition: .25s;
+}
+
+.card:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #20cfff, transparent);
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #26caff;
+  box-shadow: 0 18px 55px #008dff26, inset 0 1px #ffffff22;
+}
+
+.card-icon {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 9px;
+}
+
+.card-icon svg {
+  height: 53px;
+  width: 53px;
+}
+
+.card h2 {
+  font-size: 21px;
+  margin: 8px 0;
+  letter-spacing: -.4px;
+}
+
+.card p {
+  color: #b8c8dd;
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  background: linear-gradient(100deg, #04c9f4, #1686ff);
+  border: 1px solid #5aeaff;
+  box-shadow: 0 0 25px #009dff55, inset 0 1px #ffffff55;
+  transition: .2s;
+}
+
+.button:hover {
+  filter: brightness(1.13);
+  transform: scale(1.02);
+}
+
+.button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.card.mac .button {
+  background: linear-gradient(100deg, #6944ec, #a13df1);
+  border-color: #b69aff;
+  box-shadow: 0 0 25px #834bff44;
+}
+
+.card.intel .button {
+  background: linear-gradient(100deg, #536987, #7188a8);
+  border-color: #9bb4d3;
+  box-shadow: 0 0 20px #7195c033;
+}
+
+/* Informacje na dole */
+
+.trust {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin: 28px auto 0;
+}
+
+.trust span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: 1px solid #7899bd44;
+  border-radius: 999px;
+  background: #0f233b94;
+  color: #d8e7f8;
+  font-size: 13px;
+}
+
+.trust svg {
+  width: 19px;
+  height: 19px;
+  color: #25dfff;
+}
+
+footer {
+  text-align: center;
+  color: #8296b1;
+  font-size: 12px;
+  margin: 30px 0 0;
+}
+
+/* Dostosowanie do telefonów */
+
+@media(max-width:850px) {
+  .downloads {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .card p { min-height: 0; }
+  .features { gap: 20px; }
+  .page { padding: 28px 18px; }
+
+  .dash-body { grid-template-columns: 115px 1fr; }
+  .dash-side { font-size: 12px; }
+  .dash-main { padding: 20px; }
+}
+
+@media(max-width:520px) {
+  .brand { letter-spacing: -2px; gap: 10px; }
+  .brand-mark { width: 54px; height: 54px; }
+  .tagline { margin-top: 27px; }
+  .subtitle { font-size: 15px; }
+  .feature { width: 42%; font-size: 12px; }
+  .trust span { font-size: 12px; }
+  .dash-nav, .dash-side { display: none; }
+  .dash-body { display: block; }
+}
 </style>
 </head>
+
 <body>
 
-<main class="container">
+<!-- Rozmyty panel Apilo w tle -->
 
- <div class="logo">PackPilot</div>
- <p>Automatyzacja obsługi zamówień Apilo</p>
- <span class="version">Wersja 74.4</span>
+<div class="dashboard" aria-hidden="true">
+  <div class="dash-window">
+    <div class="dash-top">
+      <div class="dash-brand">◈ apilo</div>
+      <div class="dash-nav">
+        <span>Zamówienia</span>
+        <span>Wysyłki</span>
+        <span>Produkty</span>
+        <span>Magazyn</span>
+        <span>Integracje</span>
+      </div>
+    </div>
 
- <h2>Pobierz PackPilot</h2>
+    <div class="dash-body">
+      <div class="dash-side">
+        ▣　Zamówienia<br>
+        ▣　Wysyłki<br>
+        ◉　Zwroty<br>
+        ▤　Produkty<br>
+        ▣　Magazyn<br>
+        ⌘　Integracje<br>
+        ⚙　Ustawienia
+      </div>
 
- <section class="card">
-  <h3>Windows 10 / 11</h3>
-  <p>Wersja dla komputerów z systemem Windows.</p>
-  <a class="button"
-     href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-Windows-v72-test.zip">
-     Pobierz na Windows
-  </a>
- </section>
+      <div class="dash-main">
+        <div class="dash-title">Zamówienia</div>
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Numer</th>
+              <th>Źródło</th>
+              <th>Klient</th>
+              <th>Status</th>
+              <th>Wysyłka</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#124587</td><td>Allegro</td><td>Klient 01</td><td><span class="pill">Do wysyłki</span></td><td>InPost</td></tr>
+            <tr><td>#124586</td><td>Allegro</td><td>Klient 02</td><td><span class="pill">Do wysyłki</span></td><td>InPost</td></tr>
+            <tr><td>#124585</td><td>Sklep</td><td>Klient 03</td><td><span class="pill">Do wysyłki</span></td><td>DPD</td></tr>
+            <tr><td>#124584</td><td>Allegro</td><td>Klient 04</td><td><span class="pill">Do wysyłki</span></td><td>ORLEN</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
 
- <section class="card">
-  <h3>Mac – nowsze modele (M1–M4)</h3>
-  <p>Wersja dla procesorów Apple Silicon.</p>
-  <a class="button"
-     href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Apple-Silicon.zip">
-     Pobierz na Mac
-  </a>
- </section>
+<main class="page">
 
- <section class="card">
-  <h3>Mac – starsze modele (Intel)</h3>
-  <p>Wersja dla komputerów Mac z procesorem Intel.</p>
-  <a class="button"
-     href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Intel.zip">
-     Pobierz na Mac Intel
-  </a>
- </section>
+<header>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 80 80" fill="none">
+      <path d="M40 5 69 21.5v35L40 73 11 56.5v-35L40 5Z"
+        stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <path d="m11 21.5 29 17 29-17M40 38.5V73M25 13.5l29 17M6 31H0m11 12H2m9 12H0"
+        stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span>Pack<span>Pilot</span></span>
+  </div>
 
- <footer>PackPilot v74.4 · Oficjalna strona pobierania</footer>
+  <h1 class="tagline">
+    Automatyzuj wysyłkę. <em>Oszczędzaj czas.</em>
+  </h1>
+
+  <p class="subtitle">
+    Inteligentne uzupełnianie wagi i gabarytów w Apilo<br>
+    na podstawie produktów i Twoich zasad pakowania.
+  </p>
+</header>
+
+<section class="features">
+  <div class="feature">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m13 2-3 8H5l6 12 3-9h5L13 2Z"/>
+    </svg>
+    <span>Szybsza obsługa<br>zamówień</span>
+  </div>
+
+  <div class="feature">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+      <path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>
+    </svg>
+    <span>Automatyczny dobór<br>gabarytów i wag</span>
+  </div>
+
+  <div class="feature">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+      <path d="M3 12v5l9 5 9-5v-5"/>
+    </svg>
+    <span>Własne reguły<br>pakowania</span>
+  </div>
+
+  <div class="feature">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 7h12v12H3zM15 11h4l3 4v4h-7z"/>
+      <circle cx="7.5" cy="19" r="2"/>
+      <circle cx="18.5" cy="19" r="2"/>
+    </svg>
+    <span>Wielu<br>przewoźników</span>
+  </div>
+</section>
+
+<div style="text-align:center">
+  <span class="version">Wersja 74.4</span>
+</div>
+
+<section class="downloads">
+
+  <!-- WINDOWS -->
+
+  <article class="card">
+    <div class="card-icon" style="color:#29c8ff">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2 3.5 10.8 2v9H2V3.5Zm10.2-1.7L22 0v11H12.2V1.8ZM2 12.2h8.8v9L2 19.8v-7.6Zm10.2 0H22v11l-9.8-1.8v-9.2Z"/>
+      </svg>
+    </div>
+
+    <h2>Windows 10 / 11</h2>
+    <p>Wersja dla komputerów PC z systemem Windows.</p>
+
+    <a class="button"
+       href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-Windows-v72-test.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+      </svg>
+      Pobierz na Windows
+    </a>
+  </article>
+
+  <!-- MAC APPLE SILICON -->
+
+  <article class="card mac">
+    <div class="card-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16.37 12.15c.02 2.2 1.93 2.94 1.95 2.95-.02.05-.3 1.04-.99 2.06-.6.89-1.23 1.78-2.22 1.8-.97.02-1.28-.58-2.39-.58s-1.46.56-2.38.6c-.96.04-1.69-.96-2.3-1.85-1.25-1.82-2.2-5.15-.92-7.4.64-1.12 1.79-1.83 3.04-1.85.95-.02 1.85.64 2.39.64.54 0 1.6-.79 2.7-.67.46.02 1.76.19 2.59 1.43-.07.04-1.55.9-1.54 2.87ZM14.6 5.94c.5-.6.83-1.43.74-2.26-.72.03-1.59.48-2.1 1.08-.46.53-.87 1.38-.76 2.19.8.06 1.62-.41 2.12-1.01Z"/>
+      </svg>
+    </div>
+
+    <h2>Mac – Apple Silicon (M1–M4)</h2>
+    <p>Dla nowszych komputerów Mac z procesorami Apple.</p>
+
+    <a class="button"
+       href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Apple-Silicon.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+      </svg>
+      Pobierz na Mac
+    </a>
+  </article>
+
+  <!-- MAC INTEL -->
+
+  <article class="card intel">
+    <div class="card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M16.37 12.15c.02 2.2 1.93 2.94 1.95 2.95-.02.05-.3 1.04-.99 2.06-.6.89-1.23 1.78-2.22 1.8-.97.02-1.28-.58-2.39-.58s-1.46.56-2.38.6c-.96.04-1.69-.96-2.3-1.85-1.25-1.82-2.2-5.15-.92-7.4.64-1.12 1.79-1.83 3.04-1.85.95-.02 1.85.64 2.39.64.54 0 1.6-.79 2.7-.67.46.02 1.76.19 2.59 1.43-.07.04-1.55.9-1.54 2.87ZM14.6 5.94c.5-.6.83-1.43.74-2.26-.72.03-1.59.48-2.1 1.08-.46.53-.87 1.38-.76 2.19.8.06 1.62-.41 2.12-1.01Z"/>
+      </svg>
+    </div>
+
+    <h2>Mac – Intel</h2>
+    <p>Dla starszych komputerów Mac z procesorem Intel.</p>
+
+    <a class="button"
+       href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Intel.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+      </svg>
+      Pobierz na Mac Intel
+    </a>
+  </article>
+
+</section>
+
+<section class="trust">
+  <span>✧　Integracja z Apilo</span>
+  <span>♢　Bezpieczna instalacja</span>
+  <span>⟳　Aktualizacje</span>
+  <span>◉　Wsparcie techniczne</span>
+</section>
+
+<footer>
+  PackPilot v74.4 · Oficjalna strona pobierania
+</footer>
 
 </main>
 </body>
