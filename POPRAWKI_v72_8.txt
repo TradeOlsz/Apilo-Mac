@@ -1,0 +1,14 @@
+PackPilot v72.8 – poprawki po przeglądzie v72.6
+
+- Smary: reguła ograniczona do produktów jawnie opisanych jako smar/grease,
+  kartusz/tuba oraz 400 g (lub 0,4 kg); nie obejmuje puszek, wiader ani innych gramatur.
+- 1 kartusz: InPost A; inni przewoźnicy 30x20x5.
+- 2–12 kartuszy: InPost B; inni 30x20x15.
+- Powyżej 12 kartuszy: InPost C; inni 30x30x30. Wymaga kontroli podziału i limitu wagi.
+- Kartony zbiorcze: pojedynczy karton B (lub 30x20x15), kolejne C (lub 30x30x30).
+- Pozostali przewoźnicy: standardowy preset B to 30x20x15, a nie 30x30x15.
+- Lista ręcznego wyboru wymiarów nie zawiera już 30x30x15.
+
+Testy lokalne: kompilacja składni Python; testy helperów i przypadków reguł.
+Nie wykonano testu na żywym formularzu Apilo. Wymiary i wagi należy zweryfikować
+przed zatwierdzeniem rzeczywistej przesyłki.

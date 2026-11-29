@@ -1,0 +1,8 @@
+PackPilot v73.6 – poprawka komunikacji Chrome i położenia okna
+
+- Wymuszono jednorazową synchronizację rozszerzenia Chrome (marker 50, manifest 1.0.60).
+- Okno postępu nie wywołuje jawnego lift/focus, aby nie odbierać aktywności karcie Apilo w Chrome.
+- Okno postępu pozostaje widoczne jako topmost, niemodalne.
+- Okno ostrzeżenia o dodatkowych paczkach jest centrowane względem głównego okna PackPilot.
+
+Po pierwszym uruchomieniu v73.6 należy kliknąć „Odśwież” przy rozszerzeniu na chrome://extensions i odświeżyć kartę Apilo Ctrl+F5.

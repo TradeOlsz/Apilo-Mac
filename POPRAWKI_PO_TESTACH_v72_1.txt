@@ -1,0 +1,7 @@
+PACKPILOT v72.1 — POPRAWKI PO TESTACH APILO
+
+1. Pojedynczy olej 1L jako jedyny produkt w zamówieniu: InPost A; inni przewoźnicy 30x20x5 cm.
+2. InPost: pole wagi pojedynczej paczki nigdy nie przekracza 20 kg. Przy 6 pojemnikach 5L program pokazuje 20 kg dla jednej paczki i ostrzeżenie o 2 paczkach (dodatkową przesyłkę tworzy operator ręcznie).
+3. Black Arrow Diesel Skydd 1L — 1x karton x12: InPost C; inni przewoźnicy 30x30x30 cm.
+
+Uwaga: poprawki wymagają ponownego zbudowania instalatora i testu na rzeczywistym Apilo. Program nie tworzy dodatkowych przesyłek automatycznie.

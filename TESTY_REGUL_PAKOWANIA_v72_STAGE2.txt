@@ -1,0 +1,24 @@
+PackPilot v72 – testy etapu 2
+
+Sprawdzone automatycznie:
+- CX XBrake 600ml x6 => 6 fizycznych sztuk
+- Skydd 1L 12 sztuk => 12 fizycznych sztuk
+- ilość 2 przy zestawie x6 => 12 fizycznych sztuk
+- smar 400g kartusz x12 karton => 12 fizycznych sztuk
+- płyn 5L x4 => 4 pojemniki wykryte
+- Sonax 4L x5 => 5 pojemników wykrytych
+- ręcznik rozpoznany jako drobny produkt
+- zapach 50ml rozpoznany jako drobny produkt
+
+Kontrola składni:
+- Python: py_compile OK
+- Chrome content.js: node --check OK
+
+UWAGA:
+To nie jest jeszcze potwierdzenie działania na żywym formularzu Apilo.
+Automatyczny podział jednego zamówienia na wiele osobnych przesyłek dla
+płynów 4–5L nie został w tym etapie wdrożony. Wymaga obsługi dodawania
+kolejnych paczek w formularzu Apilo i testu na rzeczywistym koncie.
+Moduł AI z wyszukiwaniem internetowym również nie jest jeszcze wdrożony.
+MiniKurier24 zmieniono z dawnego 30x10x5 na wybór A/B/C zgodny z pokazanym
+formularzem; wymaga potwierdzenia na żywym formularzu Apilo.

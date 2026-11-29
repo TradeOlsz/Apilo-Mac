@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Apilo Automat — połączenie",
+  "version": "1.0.60",
+  "description": "Łączy lokalny Apilo Automat z aktualnie otwartą kartą Apilo. Uzupełnia tylko wagę i gabaryt.",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://marex.apilo.com/*",
+    "https://*.apilo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://marex.apilo.com/*",
+        "https://*.apilo.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

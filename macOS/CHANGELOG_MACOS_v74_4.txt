@@ -1,0 +1,15 @@
+PackPilot v74.4 — adaptacja macOS
+
+Zachowano logikę przetwarzania zamówień i reguły pakowania z dostarczonego projektu.
+Zmiany:
+- przygotowanie Google Chrome na macOS z kopią profilu użytkownika;
+- lokalne wykrywanie karty Apilo przez Chrome DevTools Protocol (port 9222);
+- aktywowanie karty Apilo przez AppleScript;
+- otwieranie folderów przez Finder i strony rozszerzeń bezpośrednio w Chrome;
+- wyszukiwanie zasobów w strukturze aplikacji PyInstaller .app;
+- ikona macOS .icns generowana z PackPilot.png;
+- budowanie aplikacji PackPilot.app i DMG;
+- workflow GitHub Actions do budowania uniwersalnej aplikacji macOS.
+
+Nie zmieniano istniejącego repozytorium ani lokalnej instalacji Windows użytkownika.
+Wersja macOS wymaga jeszcze uruchomienia workflow i testów na fizycznych komputerach Mac.

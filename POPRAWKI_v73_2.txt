@@ -1,0 +1,11 @@
+PACKPILOT v73.2 – ZMIANY
+
+1. Najpierw odczyt wagi/pojemności z tytułu produktu.
+2. Przeliczenia: kg/g jako masa; L/ml jako przybliżona masa płynu (1 L ≈ 1 kg).
+3. Obsługa mnożników zestawów, np. 12x500ml, w wadze jednej oferty.
+4. Wartość odczytana z tytułu ma pierwszeństwo przed wagą jednostkową zapisaną w bazie, gdy tytuł jednoznacznie podaje ilość.
+5. Produkt z wagą/pojemnością w tytule nie trafia do wyszukiwarki internetowej.
+6. Wyszukiwanie internetowe uruchamia się tylko, gdy tytuł nie zawiera rozpoznawalnej wartości.
+7. Jawna wartość 40ml nie jest nadpisywana domyślną wagą drobnego produktu.
+
+Ograniczenia: przeliczenie L/ml na kg jest uproszczeniem dla płynów. Nie zastępuje danych producenta o rzeczywistej masie brutto.

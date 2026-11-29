@@ -1,0 +1,20 @@
+PackPilot v72 – etap 3: limit InPost 20 kg i ostrzeżenia o dodatkowej paczce
+
+Wdrożone reguły:
+- InPost: maksymalnie 20 kg wpisywane jako waga jednej paczki.
+- InPost: maksymalnie 4 kanistry 4–5 L w jednej paczce.
+- 1 x zestaw 4x5L = 4 kanistry, 20 kg, jedna paczka C.
+- 2 x zestaw 4x5L = 8 kanistrów, 40 kg łącznie, ostrzeżenie o 2 paczkach; do pola jednej paczki trafia maksymalnie 20 kg.
+- 6 x pojedynczy płyn 5L = 30 kg łącznie, ostrzeżenie o 2 paczkach; waga jednej paczki maksymalnie 20 kg.
+- 4 x pojedynczy płyn 5L = 20 kg, jedna paczka C.
+- PackPilot nie tworzy automatycznie dodatkowych przesyłek ani etykiet.
+- Komunikat i status wskazują liczbę potrzebnych paczek oraz konieczność ręcznego utworzenia kolejnej w Apilo.
+
+Kontrola wykonana:
+- Python py_compile: OK.
+- Testy reguł nazw i przelicznika: należy wykonać na przykładowym CSV i rzeczywistym formularzu Apilo przed wydaniem instalatora.
+
+Ograniczenia:
+- To aktualizacja kodu źródłowego, nie gotowy instalator EXE.
+- Nie potwierdzono jeszcze zachowania na żywym koncie Apilo.
+- Nie zmieniano obsługi przewoźników innych niż InPost w zakresie limitu 20 kg.

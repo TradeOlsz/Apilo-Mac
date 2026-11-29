@@ -1,0 +1,7 @@
+PackPilot v74.2 – wygląd listy zamówień
+
+- Wiersz zamówienia i jego linie produktów mają jednolite tło.
+- Najechanie kursorem na dowolną część zamówienia podświetla cały blok (nagłówek + produkty).
+- Zaznaczenie zamówienia obejmuje wizualnie także linie produktów.
+- Kolory statusów błędu i wykonania są spójne dla całego bloku.
+- Bez zmian w logice wag, gabarytów, rozszerzenia Chrome i komunikacji z Apilo.

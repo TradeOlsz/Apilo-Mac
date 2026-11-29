@@ -1,0 +1,17 @@
+PACKPILOT-NEXT — PRZYGOTOWANIE DO GITHUB
+
+1. Rozpakuj ZIP na komputerze.
+2. Otwórz folder PackPilot-Next.
+3. Prześlij CAŁĄ ZAWARTOŚĆ tego folderu do głównego katalogu repozytorium TradeOlsz/PackPilot-Next.
+   Ważne: razem z widocznymi folderami prześlij także ukryty folder .github oraz plik .gitignore.
+4. Zatwierdź zmiany (Commit changes).
+5. Otwórz GitHub → PackPilot-Next → Actions.
+6. Wybierz „Build PackPilot macOS DMG” i kliknij „Run workflow”.
+7. Po zakończeniu pobierz oba artefakty: Intel i Apple Silicon.
+
+Nie usuwaj ani nie zmieniaj starego repozytorium Windows. Ten projekt jest osobną kopią.
+
+UWAGA: obecna adaptacja jest gotowa do pierwszego budowania i testów na GitHub Actions,
+ale nie jest jeszcze certyfikowanym, przetestowanym wydaniem produkcyjnym. DMG nie jest
+podpisany/notaryzowany przez Apple. Po udanym buildzie trzeba przetestować instalację,
+rozszerzenie Chrome i realne wypełnianie pól Apilo na Macu.

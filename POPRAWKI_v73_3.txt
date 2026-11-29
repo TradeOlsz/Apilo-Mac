@@ -1,0 +1,14 @@
+PACKPILOT v73.3 – AUTOMATYCZNE WYSZUKIWANIE BEZ POTWIERDZANIA
+
+1. Usunięto automatyczne otwieranie okna „Nowe produkty” po imporcie.
+2. Usunięto blokadę przycisku „Generuj” z powodu nowych produktów.
+3. Nowe produkty bez wagi w tytule są wyszukiwane automatycznie: najpierw Allegro (site:allegro.pl), potem szersze źródła.
+4. Przy dostępnym EAN program wymaga zgodności EAN ze znalezioną stroną/ofertą.
+5. Bez EAN wymagana jest zgodność wagi w dwóch niezależnych domenach.
+6. Wynik automatycznie zapisuje się w lokalnej bazie produktów i jest używany przy kolejnych zamówieniach.
+7. Waga/pojemność jawnie podana w tytule nadal ma pierwszeństwo i nie wymaga wyszukiwania.
+8. Nieznana waga bez wiarygodnego wyniku nie jest wymyślana; program korzysta z istniejących bezpiecznych reguł domyślnych i reguł małych produktów.
+9. Nieznane wymiary pozostają nieustalone; nie są wyliczane z samej wagi.
+10. Nadanie i etykiety nadal wymagają ręcznego działania użytkownika.
+
+Uwaga testowa: wyszukiwanie internetowe wymaga połączenia. Wyniki Allegro i stron zewnętrznych mogą nie być dostępne przy blokadach antybotowych. Należy sprawdzić rzeczywiste oferty w Apilo na przykładowych zamówieniach.

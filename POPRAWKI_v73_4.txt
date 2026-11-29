@@ -1,0 +1,9 @@
+PACKPILOT v73.4 – POPRAWKA OBSŁUGI WYNIKÓW APILO
+
+1. Usunięto blokujące okno „Wynik uzupełniania Apilo”.
+2. Usunięto okno informujące o wysłaniu zadania po kliknięciu Generuj; informacja jest w pasku statusu.
+3. Po wpisaniu wagi i wybraniu gabarytu InPost zamówienie jest uznawane za wykonane na podstawie skutecznego wpisania wartości i wywołania wyboru gabarytu, bez dodatkowego, zawodnego odczytu stanu niestandardowego kontrolera.
+4. Zamówienia uznane za wykonane są przenoszone do zakładki „Wykonane / uzupełnione”.
+5. Program nadal nie klika „Wyślij”, „Nadaj” ani nie tworzy etykiet.
+
+Uwaga: status „Wykonane” oznacza, że PackPilot wpisał dane do formularza Apilo. Nie oznacza nadania przesyłki ani zapisania jej przez przycisk wysyłania.

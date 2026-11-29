@@ -1,0 +1,15 @@
+PackPilot v72.4 – korekta po zrzucie z Apilo
+
+Zdiagnozowany przypadek:
+DHL MAREX, 1x Sonax silikon do konserwacji uszczelek gumy 100ml.
+Waga była 0,100 kg, ale wymiary zostały ustawione 30x30x15 cm.
+
+Poprawki:
+- rozpoznawanie nazw zawierających jednocześnie „silikon” i „uszczelek”,
+  niezależnie od dodatkowych słów w nazwie produktu;
+- pojedynczy drobny produkt rozpoznany jako mały otrzymuje dla przewoźników
+  innych niż InPost wymiary 30x20x5 cm;
+- ręczna lista wymiarów zawiera teraz 30x20x5 oraz 30x20x15;
+- rozszerzenie Chrome z v72.3 już obsługuje wpisanie tych trzech wartości.
+
+Nie zmieniano reguł dla cięższych zamówień. Nadal wymagają testu w formularzu Apilo.

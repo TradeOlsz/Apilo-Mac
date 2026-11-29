@@ -1,0 +1,15 @@
+PACKPILOT v73.1 – AUTOMATYCZNA BAZA WIEDZY PRODUKTÓW
+
+1. Nowy produkt jest wyszukiwany automatycznie podczas importu zamówień.
+2. Zapytanie korzysta z nazwy, SKU i EAN (jeżeli są dostępne).
+3. Program odczytuje jawnie opisaną wagę z wyników i stron produktowych.
+4. Z EAN: wymaga znalezienia tego EAN na stronie z podaną wagą.
+5. Bez EAN: wymaga zgodności wagi z minimum dwóch niezależnych domen.
+6. Po spełnieniu warunków zapisuje wagę w SQLite bez pytania użytkownika.
+7. Przy kolejnych zamówieniach korzysta z zapisanej wagi.
+8. Waga może być zaokrąglona; nie jest wymagana laboratoryjna dokładność.
+9. Nieznane wymiary pozostają puste – nie są zgadywane na podstawie wagi.
+10. Gdy nie ma wiarygodnej wagi, produkt nie jest automatycznie zatwierdzany
+    i pozostaje zablokowany do ręcznej weryfikacji.
+
+Wyszukiwanie wymaga internetu. Dane klientów nie są wysyłane do wyszukiwarki;\ndo wyszukiwarki trafiają tylko identyfikatory i nazwa produktu.

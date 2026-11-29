@@ -1,0 +1,8 @@
+PackPilot v73.5 – nowoczesne okno postępu
+
+- Po kliknięciu Generuj pojawia się nieblokujące okno z animowanym paskiem postępu.
+- Okno pokazuje liczbę przygotowanych zamówień i licznik czasu pracy.
+- Po otrzymaniu odpowiedzi z rozszerzenia Chrome pokazuje liczbę wykonanych zamówień oraz ewentualne błędy.
+- Okno zamyka się automatycznie po krótkim komunikacie końcowym.
+- Pasek jest animowany, ponieważ rozszerzenie raportuje wynik zbiorczo, a nie postęp każdego zamówienia.
+- Program nadal nie wysyła przesyłek ani nie tworzy etykiet.

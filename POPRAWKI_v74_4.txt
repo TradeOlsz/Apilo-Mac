@@ -1,0 +1,6 @@
+PackPilot v74.4 – produkty jeden pod drugim
+
+- Każde zamówienie nadal zajmuje jeden wiersz tabeli.
+- Produkty w komórce „Produkty w zamówieniu” są wyświetlane jeden pod drugim (nowa linia), zamiast w jednym poziomym ciągu.
+- Wysokość wierszy tabeli jest dostosowywana do największej liczby produktów na widocznej liście, z ograniczeniem maksymalnej wysokości.
+- Zachowano czcionkę Aptos i pozostałą logikę zamówień.

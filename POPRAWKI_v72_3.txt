@@ -1,0 +1,13 @@
+PackPilot v72.3 – poprawki do testów lokalnych
+
+1. Rozszerzenie Chrome uzupełnia również gabaryt A: 30x20x5 cm.
+2. Rozszerzenie Chrome uzupełnia B: 30x20x15 cm oraz C: 30x30x30 cm
+   i dodatkowy preset 30x30x15 cm, jeśli taki jest przekazany przez program.
+3. Weryfikacja wymiarów sprawdza teraz wszystkie trzy pola długość/szerokość/wysokość.
+4. Oczekiwanie po interakcji z Apilo zwiększono z 120 ms do 500 ms.
+5. Pojedynczy Sonax silikon do uszczelek / silikon do uszczelek jest traktowany jako mały produkt:
+   InPost A, pozostali przewoźnicy 30x20x5 cm.
+6. Dodano końcowe zabezpieczenie: do pojedynczego formularza InPost nie zostanie wysłana masa >20 kg.
+
+Uwaga: to poprawki kodu lokalnego. Wymagają testu na rzeczywistym formularzu Apilo.
+Dla zamówień przekraczających 20 kg program nadal nie tworzy automatycznie drugiej przesyłki.

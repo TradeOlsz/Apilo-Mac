@@ -1,0 +1,14 @@
+PackPilot v72.5 – poprawki po teście użytkownika
+
+1. Pojedynczy olej silnikowy 1L jest rozpoznawany także wtedy, gdy nazwa handlowa
+   nie zawiera słowa „olej”, ale zawiera oznaczenie lepkości, np. Shell Helix 5W30.
+   Wyjątek Black Arrow Diesel Skydd pozostaje wyłączony z tej reguły.
+   Dla InPost/miniKurier: A; dla innych przewoźników: 30x20x5 cm.
+
+2. Dla zamówień zawierających płyny 4–5L limit 4 pojemników / 20 kg na paczkę
+   jest stosowany niezależnie od przewoźnika. 6 x 5L: 2 paczki, do pola jednej
+   paczki wpisywana jest waga maksymalnie 20 kg. Druga przesyłka nie jest tworzona
+   automatycznie – PackPilot wyświetla ostrzeżenie i wymaga ręcznego utworzenia.
+
+3. Nie zmieniono limitu 20kg dla pozostałych zamówień innych przewoźników,
+   które nie zawierają płynów 4–5L.

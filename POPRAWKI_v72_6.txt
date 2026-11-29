@@ -1,0 +1,11 @@
+PackPilot v72.6 – reguła płynów 4–5L dla wszystkich przewoźników
+
+- Limit maksymalnie 4 pojemników 4–5L na paczkę obowiązuje niezależnie od przewoźnika:
+  InPost, ORLEN, DPD, DHL, Pocztex, ONE MAREX i inni.
+- Limit maksymalnie 20 kg na paczkę dla zamówień zawierających takie kanistry
+  jest egzekwowany niezależnie od przewoźnika.
+- Rozpoznawanie prefiksu ilości w nazwie, np. "6x Woda ... 5L", zostało poprawione.
+- Dla 6 kanistrów 5L program ma wskazać 2 paczki, a wagę pojedynczej paczki ograniczyć do 20 kg.
+- Program nadal nie tworzy drugiej przesyłki automatycznie; wymaga jej ręcznego utworzenia.
+
+Test składni Python wykonany. Test rzeczywistego formularza Apilo pozostaje do wykonania.

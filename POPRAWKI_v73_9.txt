@@ -1,0 +1,9 @@
+PackPilot v73.9 – drobne zapachy i kleje
+
+- Rozszerzono rozpoznawanie drobnych produktów o zapachy samochodowe, odświeżacze, perfumy samochodowe oraz zawieszki.
+- Zachowano regułę: pojedynczy drobny produkt do 0,5 kg = InPost A / pozostali przewoźnicy 30x20x5 cm.
+- Kilka drobnych produktów lub kilka sztuk w jednej pozycji przechodzi do gabarytu B / 30x20x15 cm zgodnie z istniejącą logiką całego zamówienia.
+- Produkty większe i zamówienia mieszane nadal podlegają dotychczasowym regułom.
+- Globalny limit 20 kg na paczkę z v73.8 pozostaje bez zmian.
+
+Weryfikacja: składnia Python AST i integralność ZIP. Nie wykonano testu na żywym koncie Apilo.

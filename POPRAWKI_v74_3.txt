@@ -1,0 +1,11 @@
+PackPilot v74.3 – jednolity wiersz zamówienia i nowa czcionka
+
+- Każde zamówienie jest prezentowane jako dokładnie jeden wiersz tabeli.
+- Wszystkie nazwy produktów i ilości są połączone w jednej komórce „Produkty w zamówieniu”.
+- Usunięto osobne wiersze potomne produktów z listy aktywnej i archiwum.
+- Najechanie kursorem podświetla cały wiersz zamówienia.
+- Zaznaczenie i obsługa kliknięcia dotyczą całego zamówienia.
+- Zmieniono krój pisma interfejsu na Aptos, z czytelniejszą wielkością czcionki w tabeli.
+- Nie zmieniano logiki wag, gabarytów ani komunikacji z Apilo.
+
+Uwaga: to wydanie porządkuje prezentację. Nie oznacza testu na żywym koncie Apilo.

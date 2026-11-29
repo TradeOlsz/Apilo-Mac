@@ -1,0 +1,10 @@
+PackPilot v74.1 – bezpieczniejsze gabaryty dla zamówień mieszanych
+
+- Zamówienie zawierające kanister 4–5 L oraz dodatkowy produkt otrzymuje gabaryt C.
+- CX80 XBrake 600 ml x12 (lub większy multipak) razem z kartonem smaru otrzymuje gabaryt C.
+- Reguły działają dla InPost (C) i pozostałych przewoźników (30x30x30 cm).
+- Zachowano dotychczasowe reguły dla pojedynczych drobiazgów, 1–5 małych klejów,
+  limitu 20 kg na paczkę oraz ręcznego tworzenia dodatkowych przesyłek.
+- To reguła ostrożnego doboru kartonu; nie oznacza automatycznego utworzenia kolejnej paczki.
+
+Testy parsera i logiki gabarytu wykonano lokalnie. Integracja z żywym Apilo wymaga testu użytkownika.

@@ -1,0 +1,10 @@
+PackPilot v73.7 – pojedyncze drobne produkty, w tym kleje CX
+
+Zmiany:
+- Rozszerzono rozpoznawanie drobnych produktów o kleje, produkty glue/adhesive i kleje epoksydowe.
+- Pojedynczy drobny produkt (jedna pozycja, jedna fizyczna sztuka, waga do 0,5 kg) otrzymuje gabaryt A dla InPost.
+- Dla pozostałych przewoźników taki produkt otrzymuje wymiary 30x20x5 cm.
+- Produkty cięższe niż 0,5 kg nie są automatycznie traktowane jako drobne tylko dlatego, że w nazwie występuje słowo „klej”.
+- Zamówienia wielosztukowe i zestawy nadal podlegają dotychczasowym regułom dla kilku sztuk / większych produktów.
+
+Nie zmieniono automatycznego uzupełniania Apilo ani komunikacji rozszerzenia Chrome.

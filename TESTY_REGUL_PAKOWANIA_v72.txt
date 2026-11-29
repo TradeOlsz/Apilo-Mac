@@ -1,0 +1,18 @@
+PackPilot - testy parsera nazw produktów (pierwszy etap v72)
+
+Sprawdzone automatycznie:
+- CX XBrake 600 ml zestaw 2 szt. -> 2 fizyczne sztuki
+- CX XBrake 600 ml zestaw 3 szt. -> 3 fizyczne sztuki
+- CX XBrake 600 ml zestaw 6 szt. -> 6 fizycznych sztuk
+- Black Arrow Diesel Skydd 1L 12 sztuk -> 12 fizycznych sztuk
+- Smar 400 g 12x sztuk -> 12 fizycznych sztuk
+- Sonax 4L, ilość 4 -> 4 pojemniki
+- Płyn do spryskiwaczy 5L, ilość 5 -> 5 pojemników
+- Zawieszka 50 ml -> rozpoznana jako drobny produkt
+
+Sprawdzenie składni Python: OK (py_compile).
+
+UWAGA: To jest etap prac nad kodem źródłowym, nie gotowy instalator EXE.
+Nie wdrażać jeszcze na komputerze produkcyjnym. W kolejnych etapach należy
+uzupełnić i przetestować rzeczywisty podział 4-5L na paczki, miniKurier24
+(checkboxy A/B/C), potwierdzanie statusu rozszerzenia Chrome oraz testy GUI.

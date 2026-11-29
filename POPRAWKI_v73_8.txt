@@ -1,0 +1,6 @@
+PackPilot v73.8 – limit 20 kg dla każdej paczki
+
+- Limit 20 kg obowiązuje teraz każde zamówienie i każdego przewoźnika, nie tylko płyny 4–5 L lub InPost.
+- Jeśli suma wagi przekracza 20 kg, PackPilot wpisuje do Apilo maksymalnie 20 kg dla pierwszej paczki.
+- Liczba dodatkowych paczek jest sygnalizowana do ręcznego utworzenia; PackPilot nie tworzy ani nie wysyła ich automatycznie.
+- Zamówienie AL261105788 z pliku CSV: Black Arrow Diesel Skydd 1L, ilość 30, waga regułowa 30 kg -> 2 paczki, pierwsza 20 kg, pozostałe 10 kg.

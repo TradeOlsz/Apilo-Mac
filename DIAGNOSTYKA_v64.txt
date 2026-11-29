@@ -1,0 +1,11 @@
+APILO AUTOMAT v64 - WERSJA DIAGNOSTYCZNA
+
+Ta wersja NIE jest docelowym instalatorem. Została przygotowana wyłącznie po to, aby pokazać błąd startu.
+
+1. Wgraj pliki z tej paczki do repozytorium GitHub, zastępując poprzednie wersje.
+2. Uruchom GitHub Actions i pobierz artefakt Apilo-Automat-Windows-v64.
+3. Zainstaluj v64 i uruchom Apilo Automat ze skrótu.
+4. Tym razem okno konsoli pozostanie otwarte.
+5. Zrób zdjęcie albo skopiuj CAŁY czerwony/biały komunikat błędu z konsoli i prześlij go tutaj.
+
+Nie zamykaj okna konsoli przed skopiowaniem błędu. Nie używaj tej wersji do codziennej pracy. Po diagnozie wrócimy do wersji bez konsoli.

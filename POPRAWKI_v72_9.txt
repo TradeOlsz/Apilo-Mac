@@ -1,0 +1,21 @@
+PACKPILOT v72.9 — POPRAWKI DO TESTÓW
+
+Baza: PackPilot v72.8.
+
+Zmiany:
+- Rozpoznawanie smarów 400 g na podstawie nazwy i ceny oferty:
+  * 26,90–29,90 zł: 1 kartusz na ofertę.
+  * 329,90–599,99 zł: karton 12 kartuszy na ofertę.
+  * 600,00 zł lub więcej: 24 kartusze (2 kartony) na ofertę.
+  * pozostałe ceny: brak automatycznego zgadywania.
+- Ilość zamówiona mnoży liczbę kartuszy przypisaną do oferty.
+- Waga smaru jest liczona jako 0,4 kg na fizyczny kartusz.
+- Kartony smaru 12 szt. otrzymują gabaryt B; 24 szt. gabaryt C.
+- Reguła płynów 4–5 L: od 5 kanistrów gabaryt C dla każdego przewoźnika; program nadal tylko ostrzega o koniecznym podziale i nie tworzy przesyłek.
+- Cena jest pobierana z kolumny CSV/XLS, jeśli nagłówek odpowiada np. Cena, Cena brutto, Cena produktu lub Price.
+
+WAŻNE:
+- EAN-y podane w rozmowie są sprzeczne (te same identyfikatory zostały wskazane jako pojedyncze oferty i kartony).
+  Dlatego ta wersja nie przypisuje im na sztywno wielkości opakowania; cena + nazwa są używane do rozróżnienia.
+- Progi cenowe są regułą sklepową dla wskazanej rodziny smarów 400 g. Jeśli cena w eksporcie jest ceną całego zamówienia, a nie ceną jednej oferty, rozpoznanie może wymagać dopasowania kolumny.
+- Nie potwierdzono działania w rzeczywistym formularzu Apilo. Wymagany test użytkownika.

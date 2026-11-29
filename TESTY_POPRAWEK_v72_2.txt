@@ -1,0 +1,7 @@
+PackPilot v72.2 — poprawki po testach Apilo
+
+1. Jedyny produkt: 1 szt. oleju 1L -> InPost A; pozostali przewoźnicy 30x20x5 cm.
+2. Woda 5L: limit 4 kanistrów na paczkę; 6 szt. -> 2 paczki, masa wpisywana dla jednej paczki maks. 20 kg. Dodatkowa przesyłka nadal ręcznie w Apilo.
+3. 1x KARTON X12 Black Arrow Diesel Skydd 1L -> InPost C.
+
+Pozostałe ogólne reguły kartonów pozostają bez zmian.
