@@ -1,53 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PackPilot – Pobierz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PackPilot – Pobieranie</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #10131c;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#10131c;color:white;
+ font-family:Arial,sans-serif;display:flex;align-items:center;
+ justify-content:center;padding:25px
 }
-main {
-  width: 100%;
-  max-width: 520px;
-  text-align: center;
-}
-h1 { font-size: 48px; margin-bottom: 10px; }
-p { color: #aab2c5; margin-bottom: 30px; }
-a {
-  display: block;
-  background: #2878f0;
-  color: white;
-  text-decoration: none;
-  padding: 18px;
-  margin: 16px 0;
-  border-radius: 12px;
-  font-size: 17px;
-  font-weight: bold;
-}
-a:hover { background: #1762d1; }
-small { color: #7e899e; }
+.container{width:100%;max-width:620px;text-align:center}
+.logo{font-size:48px;font-weight:800;letter-spacing:-2px}
+p{color:#aab2c5}
+.version{display:inline-block;background:#183c31;color:#62e6ae;
+ padding:8px 16px;border-radius:30px;margin:15px 0 30px}
+.card{background:#1b2230;border:1px solid #303b50;
+ border-radius:16px;padding:22px;margin:16px 0;text-align:left}
+.card h3{margin:0 0 10px}
+.button{display:block;background:#2878f0;color:white;
+ text-decoration:none;text-align:center;padding:15px;
+ border-radius:10px;font-weight:bold}
+.button:hover{background:#1762d1}
+.disabled{background:#454d5b;color:#b9c0cc}
+footer{color:#7e899e;font-size:12px;margin-top:30px}
 </style>
 </head>
 <body>
-<main>
-  <h1>PackPilot</h1>
-  <p>Automatyzacja obsługi zamówień Apilo</p>
+<main class="container">
+ <div class="logo">PackPilot</div>
+ <p>Automatyzacja obsługi zamówień Apilo</p>
+ <span class="version">Wersja 74.4</span>
 
-  <a href="#">Pobierz PackPilot na Windows</a>
-  <a href="#">Pobierz PackPilot na Mac</a>
+ <h2>Pobierz PackPilot</h2>
 
-  <small>PackPilot v74.4</small>
+ <section class="card">
+  <h3>Windows 10 / 11</h3>
+  <p>Wersja dla komputerów z systemem Windows.</p>
+  <span class="button disabled">Wkrótce dostępny</span>
+ </section>
+
+ <section class="card">
+  <h3>Mac – nowsze modele (M1–M4)</h3>
+  <p>Wersja dla procesorów Apple Silicon.</p>
+  <a class="button" href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Apple-Silicon.zip">
+   Pobierz na Mac
+  </a>
+ </section>
+
+ <section class="card">
+  <h3>Mac – starsze modele (Intel)</h3>
+  <p>Wersja dla komputerów Mac z procesorem Intel.</p>
+  <a class="button" href="https://github.com/TradeOlsz/Apilo-Mac/releases/download/v74.4/PackPilot-v74.4-macOS-Intel.zip">
+   Pobierz na Mac Intel
+  </a>
+ </section>
+
+ <footer>PackPilot v74.4 · Oficjalna strona pobierania</footer>
 </main>
 </body>
 </html>
