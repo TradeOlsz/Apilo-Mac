@@ -1,3 +1,4 @@
+
 #!/bin/bash
 set -euo pipefail
 
@@ -38,7 +39,9 @@ python3 -m venv .build-venv
 source .build-venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r packaging/build-requirements.txt
-PACKPILOT_TARGET_ARCH="$ARCH" python -m PyInstaller --noconfirm --clean --target-arch "$ARCH" packaging/ApiloAutomat.spec
+
+# Build for the architecture of the current macOS runner.
+PACKPILOT_TARGET_ARCH="$ARCH" python -m PyInstaller --noconfirm --clean packaging/ApiloAutomat.spec
 
 APP="dist/PackPilot.app"
 if [ ! -d "$APP" ]; then
